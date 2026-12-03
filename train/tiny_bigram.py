@@ -35,3 +35,15 @@ for a,b in zip(data[:-1],data[1:]):
 labels = [repr(c) for c in chars]
 table = pd.DataFrame(counts,index=labels,columns=labels)
 print(table)
+
+# smooth data, so that lost do not get infinite
+# smoothed shape is 5x5
+smoothed = counts+1
+
+# now sum, it will be row wise sum and shape will be 5x1 
+tsum = smoothed.sum(axis=1, keepdims=True)
+# calculate probability divide smoothed each row element with its row wise sum
+probs = smoothed/tsum
+
+hsum = probs[char_to_id['h']].sum()
+print(hsum)
